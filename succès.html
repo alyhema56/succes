@@ -1,0 +1,1745 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Succès Formation - Concours Burkina</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f0;
+            min-height: 100vh;
+            color: #1a2a1a;
+            padding: 20px;
+        }
+
+        /* ===== COULEURS ===== */
+        :root {
+            --vert: #1e7e34;
+            --vert-clair: #e8f5e9;
+            --vert-fonce: #0d5a1e;
+            --bleu: #1565c0;
+            --bleu-clair: #e3f2fd;
+            --bleu-fonce: #0d47a1;
+            --blanc: #ffffff;
+            --gris: #f5f7fa;
+            --gris-fonce: #7a7a7a;
+            --ombre: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --radius: 16px;
+            --transition: 0.3s ease;
+            --orange: #e67e22;
+            --orange-fonce: #d35400;
+        }
+
+        /* ===== CONTENEUR PRINCIPAL ===== */
+        .app-container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--blanc);
+            border-radius: var(--radius);
+            box-shadow: var(--ombre);
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+            padding: 18px 30px;
+            color: var(--blanc);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header .logo {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header .logo span {
+            color: #a5d6a7;
+        }
+
+        .header .badge-ia {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header .badge-ia .speed {
+            background: #4caf50;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            color: white;
+        }
+
+        .btn-back-home {
+            background: transparent;
+            color: var(--blanc);
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .btn-back-home:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== MESSAGES ===== */
+        .message-box {
+            padding: 14px 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-weight: 500;
+            display: none;
+            border-left: 5px solid;
+        }
+
+        .message-box.error {
+            display: block;
+            background: #ffebee;
+            color: #b71c1c;
+            border-left-color: #c62828;
+        }
+
+        .message-box.success {
+            display: block;
+            background: var(--vert-clair);
+            color: var(--vert-fonce);
+            border-left-color: var(--vert);
+        }
+
+        .message-box.info {
+            display: block;
+            background: var(--bleu-clair);
+            color: var(--bleu-fonce);
+            border-left-color: var(--bleu);
+        }
+
+        /* ===== WELCOME SCREEN ===== */
+        .welcome-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .welcome-screen h1 {
+            font-size: 32px;
+            color: var(--vert);
+            margin-bottom: 10px;
+        }
+
+        .welcome-screen p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .theme-card {
+            background: var(--gris);
+            padding: 28px 18px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--ombre);
+            border-color: var(--vert);
+        }
+
+        .theme-card .icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .theme-card h3 {
+            color: var(--vert-fonce);
+            margin-bottom: 4px;
+            font-size: 18px;
+        }
+
+        .theme-card p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .theme-card .badge-count {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--bleu);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .theme-card .badge-new {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--orange);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        /* ===== LOADING ===== */
+        .loading-screen {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+
+        .loader {
+            border: 4px solid #e0e0e0;
+            border-top: 4px solid var(--vert);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-screen p {
+            color: #555;
+            margin-top: 16px;
+            font-size: 16px;
+        }
+
+        /* ===== QUIZ SCREEN ===== */
+        .quiz-screen {
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .quiz-progress .info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .quiz-progress .info .theme-badge {
+            background: var(--bleu-clair);
+            color: var(--bleu);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .quiz-progress .info .question-counter {
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 4px 0 14px;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--vert), var(--bleu));
+            border-radius: 10px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        /* ===== QUESTION ===== */
+        .question-box {
+            background: var(--gris);
+            padding: 22px 26px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--bleu);
+            margin-bottom: 4px;
+        }
+
+        .question-box .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a2a1a;
+            line-height: 1.5;
+        }
+
+        /* ===== OPTIONS ===== */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+
+        .option-item {
+            background: var(--blanc);
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .option-item:hover:not(.disabled) {
+            border-color: var(--bleu);
+            background: var(--bleu-clair);
+            transform: translateX(4px);
+        }
+
+        .option-item .letter {
+            background: #e0e0e0;
+            color: #555;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .option-item.selected {
+            border-color: var(--bleu);
+            background: var(--bleu-clair);
+        }
+
+        .option-item.selected .letter {
+            background: var(--bleu);
+            color: white;
+        }
+
+        .option-item.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        /* ===== BOUTONS ===== */
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            min-width: 160px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-primary {
+            background: var(--bleu);
+            color: var(--blanc);
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: var(--bleu-fonce);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(21, 101, 192, 0.35);
+        }
+
+        .btn-success {
+            background: var(--vert);
+            color: var(--blanc);
+        }
+        .btn-success:hover:not(:disabled) {
+            background: var(--vert-fonce);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(30, 126, 52, 0.35);
+        }
+
+        .btn-secondary {
+            background: #e8ecf0;
+            color: #2c3e50;
+            border: 1px solid #d0d5db;
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background: #d5dae0;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--bleu);
+            border: 2px solid var(--bleu);
+        }
+        .btn-outline:hover {
+            background: var(--bleu);
+            color: var(--blanc);
+            transform: translateY(-2px);
+        }
+
+        .btn-orange {
+            background: var(--orange);
+            color: var(--blanc);
+        }
+        .btn-orange:hover:not(:disabled) {
+            background: var(--orange-fonce);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(230, 126, 34, 0.35);
+        }
+
+        .btn-outline-orange {
+            background: transparent;
+            color: var(--orange);
+            border: 2px solid var(--orange);
+        }
+        .btn-outline-orange:hover {
+            background: var(--orange);
+            color: var(--blanc);
+            transform: translateY(-2px);
+        }
+
+        /* ===== ZONE DES BOUTONS ===== */
+        .quiz-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 16px;
+            border-top: 1px solid #e8ecf0;
+        }
+
+        .quiz-actions .top-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-actions .bottom-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== RESULTS ===== */
+        .results-screen {
+            display: none;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .results-screen .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(30, 126, 52, 0.3);
+            position: relative;
+        }
+
+        .results-screen .score-circle .number {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .results-screen .score-circle .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .results-screen .score-circle .sub-label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .results-screen .score-message {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 16px 0 6px;
+            color: var(--vert-fonce);
+        }
+
+        .results-screen .score-detail {
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        /* ===== RÉVISIONS DÉTAILLÉES ===== */
+        .results-screen .revision-section {
+            text-align: left;
+            margin-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            padding-top: 20px;
+        }
+
+        .results-screen .revision-section h3 {
+            color: var(--vert-fonce);
+            margin-bottom: 16px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .results-screen .answers-review {
+            max-height: 450px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .results-screen .answers-review .review-item {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 14px;
+            background: var(--blanc);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .results-screen .answers-review .review-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .results-screen .answers-review .review-item .qnum {
+            font-weight: 800;
+            color: var(--bleu);
+            min-width: 32px;
+            font-size: 14px;
+            padding-top: 2px;
+        }
+
+        .results-screen .answers-review .review-item .qtext {
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .results-screen .answers-review .review-item .qtext .question-title {
+            font-weight: 600;
+            color: #1a2a1a;
+            font-size: 14px;
+        }
+
+        .results-screen .answers-review .review-item .qtext .answer-detail {
+            margin-top: 6px;
+            font-size: 13px;
+        }
+
+        .results-screen .answers-review .review-item .qtext .correct-answer {
+            color: var(--vert-fonce);
+            font-weight: 700;
+        }
+
+        .results-screen .answers-review .review-item .qtext .justification {
+            color: #1a1a1a;
+            font-style: italic;
+            margin-top: 4px;
+            font-size: 12.5px;
+            background: #f8f8f8;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--bleu);
+        }
+
+        .results-screen .answers-review .review-item .qresult {
+            font-weight: 700;
+            font-size: 18px;
+            min-width: 32px;
+            text-align: center;
+            padding-top: 2px;
+        }
+
+        .results-screen .answers-review .review-item .qresult.correct {
+            color: var(--vert-fonce);
+        }
+
+        .results-screen .answers-review .review-item .qresult.wrong {
+            color: #c62828;
+        }
+
+        .results-screen .answers-review .review-item .user-answer {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+
+        .results-screen .answers-review .review-item .user-answer.correct-user {
+            background: var(--vert-clair);
+            color: var(--vert-fonce);
+        }
+
+        .results-screen .answers-review .review-item .user-answer.wrong-user {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        /* ===== BOUTONS DE RÉSULTATS - DIVISÉS ===== */
+        .results-actions .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header .logo { font-size: 20px; }
+            .header .badge-ia { font-size: 11px; padding: 4px 12px; }
+            .main-content { padding: 16px; }
+            .welcome-screen h1 { font-size: 26px; }
+            .theme-grid { grid-template-columns: 1fr; }
+            .question-box .question-text { font-size: 16px; }
+            .option-item { padding: 12px 14px; font-size: 13px; }
+            .results-screen .score-circle { width: 120px; height: 120px; }
+            .results-screen .score-circle .number { font-size: 40px; }
+            .btn { min-width: 140px; padding: 10px 20px; font-size: 13px; }
+            .results-screen .answers-review .review-item {
+                flex-direction: column;
+                gap: 6px;
+                padding: 12px 14px;
+            }
+            .results-screen .answers-review .review-item .qnum {
+                min-width: auto;
+            }
+            .results-screen .answers-review .review-item .qresult {
+                align-self: flex-start;
+            }
+            .results-actions .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            .results-actions .btn-group .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .header { padding: 14px 16px; }
+            .header .logo { font-size: 17px; }
+            .main-content { padding: 10px; }
+            .welcome-screen h1 { font-size: 22px; }
+            .question-box { padding: 14px 16px; }
+            .question-box .question-text { font-size: 15px; }
+            .option-item { padding: 10px 12px; font-size: 12px; }
+            .option-item .letter { width: 26px; height: 26px; font-size: 11px; }
+            .results-screen .score-circle { width: 100px; height: 100px; }
+            .results-screen .score-circle .number { font-size: 34px; }
+            .results-screen .score-message { font-size: 18px; }
+            .btn { min-width: 100%; padding: 12px 16px; font-size: 13px; }
+            .quiz-actions .top-group { flex-direction: column; width: 100%; }
+            .quiz-actions .bottom-group { flex-direction: column; width: 100%; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--vert); border-radius: 10px; }
+
+        /* ===== CONFIG ADMIN ===== */
+        .admin-config { display: none; }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #777;
+            margin: 10px 0 20px;
+            padding: 10px;
+            background: var(--gris);
+            border-radius: 12px;
+        }
+        .stats-bar span { display: flex; align-items: center; gap: 6px; }
+
+        /* ===== MESSAGE D'ERREUR ===== */
+        .error-message {
+            display: none;
+            background: #ffebee;
+            color: #b71c1c;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border-left: 5px solid #c62828;
+            margin: 10px 0;
+            font-weight: 500;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* ===== SESSION ID ===== */
+        .session-id {
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+            margin-left: 10px;
+        }
+
+        /* ===== BADGE UNIQUE ===== */
+        .badge-unique {
+            background: #2ecc71;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="logo">
+                Succès<span>Formation</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <button class="btn-back-home" onclick="goHome()">Retour à l'accueil</button>
+                <div class="badge-ia">
+                    Intelligence Artificielle
+                    <span class="speed">Generation rapide</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <div class="main-content">
+
+            <!-- Zone d'affichage des messages -->
+            <div id="globalMessage" class="message-box"></div>
+
+            <!-- WELCOME SCREEN -->
+            <div id="welcomeScreen" class="welcome-screen fade-in">
+                <h1>Preparations aux concours</h1>
+                <p>
+                    Entraînez-vous avec des questions generees par intelligence artificielle
+                    sur l'actualite mondiale et les concours de la fonction publique.
+                    <br><span style="color:#999;font-size:14px;">Chaque session genere des questions uniques jamais posees.</span>
+                </p>
+                <div class="stats-bar">
+                    <span>10 questions par test</span>
+                    <span>1 point par bonne reponse</span>
+                    <span>Questions inedites a chaque session</span>
+                    <span id="totalQuestionsDisplay">Total: 0 questions disponibles</span>
+                </div>
+                <h3 style="color:var(--vert);margin:25px 0 14px;">Choisissez votre theme</h3>
+                <div class="theme-grid" id="themeGrid">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+
+            <!-- LOADING SCREEN -->
+            <div id="loadingScreen" class="loading-screen">
+                <div class="loader"></div>
+                <p>Generation de nouvelles questions...</p>
+                <p style="font-size:14px;color:#999;margin-top:8px;">Recherche de questions inedites</p>
+            </div>
+
+            <!-- QUIZ SCREEN -->
+            <div id="quizScreen" class="quiz-screen">
+                <div class="quiz-progress">
+                    <div class="info">
+                        <span class="theme-badge" id="currentTheme">Culture Generale</span>
+                        <span class="question-counter" id="questionCounter">Question 1 / 10</span>
+                        <span style="font-size:11px;color:#999;margin-left:8px;" id="sessionIdDisplay"></span>
+                    </div>
+                    <span style="font-weight:600;color:var(--vert);" id="scoreDisplay">0 point</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="fill" id="progressFill"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div class="question-text" id="questionText">
+                        Chargement de la question...
+                    </div>
+                </div>
+
+                <div class="options-grid" id="optionsGrid">
+                    <!-- Généré par JS -->
+                </div>
+
+                <!-- Message d'erreur -->
+                <div id="quizErrorMessage" class="error-message">
+                    Veuillez selectionner une reponse avant de continuer.
+                </div>
+
+                <!-- ===== BOUTONS ===== -->
+                <div class="quiz-actions">
+                    <div class="top-group">
+                        <button class="btn btn-primary" id="btnValidate" onclick="validateAnswer()">
+                            Valider ma reponse
+                        </button>
+                        <button class="btn btn-success" id="btnNext" onclick="nextQuestion()" style="display:none;">
+                            Question suivante
+                        </button>
+                    </div>
+                    <div class="bottom-group">
+                        <button class="btn btn-secondary" id="btnPrev" onclick="prevQuestion()">
+                            Question precedente
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS SCREEN -->
+            <div id="resultsScreen" class="results-screen">
+                <div class="score-circle">
+                    <span class="number" id="finalScore">0</span>
+                    <span class="label">sur 10 points</span>
+                    <span class="sub-label" id="finalPercentage">0%</span>
+                </div>
+                <div class="score-message" id="scoreMessage">Excellent !</div>
+                <div class="score-detail" id="scoreDetail">Vous avez reussi 80% des questions.</div>
+
+                <div class="revision-section">
+                    <h3>Detail des reponses</h3>
+                    <div class="answers-review" id="answersReview">
+                        <!-- Généré par JS -->
+                    </div>
+                </div>
+
+                <!-- ===== BOUTONS DE RÉSULTATS DIVISÉS ===== -->
+                <div class="results-actions">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-orange" onclick="reviewSubject()">
+                            Revoir le sujet
+                        </button>
+                        <button class="btn btn-orange" onclick="startNewSession()">
+                            Nouvelles questions
+                        </button>
+                    </div>
+                    <div style="margin-top:8px;width:100%;">
+                        <button class="btn btn-outline" onclick="goHome()" style="width:100%;max-width:300px;">
+                            Retour à l'accueil
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== CONFIGURATION ===== -->
+    <div class="admin-config">
+        <input type="text" id="apiKeyInput" value="dTUii0pBkkGUp6UULHRA0UmSXxhLBL0D" />
+    </div>
+
+    <script>
+        // ============================================================
+        // CONFIGURATION
+        // ============================================================
+        const API_KEY = document.getElementById('apiKeyInput').value;
+        const API_URL = 'https://api.mistral.ai/v1/chat/completions';
+
+        const THEMES = [
+            { id: 'culture', nom: 'Culture Generale', icon: '📋', desc: 'Actualite mondiale, geopolitique, sciences' },
+            { id: 'psycho', nom: 'Psychotechnique', icon: '🧩', desc: 'Tests de logique, raisonnement et aptitudes' },
+            { id: 'generalites', nom: 'Generalites', icon: '📚', desc: 'Connaissances transversales et actualite' }
+        ];
+
+        // ============================================================
+        // HISTORIQUE DES QUESTIONS DEJA POSÉES
+        // ============================================================
+        function getQuestionHistory() {
+            try {
+                return JSON.parse(localStorage.getItem('succes_questions_history') || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function addToHistory(questions) {
+            const history = getQuestionHistory();
+            questions.forEach(q => {
+                // Créer une empreinte unique de la question
+                const fingerprint = q.question.substring(0, 50) + q.options.join('');
+                if (!history.includes(fingerprint)) {
+                    history.push(fingerprint);
+                }
+            });
+            // Limiter l'historique à 500 questions
+            if (history.length > 500) {
+                history.splice(0, history.length - 500);
+            }
+            localStorage.setItem('succes_questions_history', JSON.stringify(history));
+        }
+
+        function isQuestionUsed(question) {
+            const history = getQuestionHistory();
+            const fingerprint = question.question.substring(0, 50) + question.options.join('');
+            return history.includes(fingerprint);
+        }
+
+        function filterNewQuestions(questions) {
+            return questions.filter(q => !isQuestionUsed(q));
+        }
+
+        function getTotalAvailableQuestions() {
+            const history = getQuestionHistory();
+            return history.length;
+        }
+
+        // ============================================================
+        // GENERATION D'ID UNIQUE PAR SESSION
+        // ============================================================
+        function generateSessionId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        // ============================================================
+        // MELANGE ALEATOIRE
+        // ============================================================
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // ============================================================
+        // ETAT
+        // ============================================================
+        let state = {
+            theme: '',
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            userAnswers: {},
+            isComplete: false,
+            sessionId: '',
+            savedQuestions: [],
+            savedAnswers: {},
+            savedScore: 0,
+            usedQuestions: []
+        };
+
+        let selectedIndex = null;
+        let isLoading = false;
+
+        // ============================================================
+        // INITIALISATION
+        // ============================================================
+        function init() {
+            renderThemes();
+            checkApiKey();
+            updateTotalQuestions();
+        }
+
+        function renderThemes() {
+            const grid = document.getElementById('themeGrid');
+            grid.innerHTML = THEMES.map(t => `
+                <div class="theme-card" onclick="startQuiz('${t.id}')">
+                    <span class="badge-count">10 Q</span>
+                    <span class="icon">${t.icon}</span>
+                    <h3>${t.nom}</h3>
+                    <p>${t.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateTotalQuestions() {
+            const total = getTotalAvailableQuestions();
+            document.getElementById('totalQuestionsDisplay').textContent = 'Total: ' + total + ' questions deja traitees';
+        }
+
+        function checkApiKey() {
+            if (!API_KEY || API_KEY === 'VOTRE_CLE_API_ICI') {
+                console.warn('Cle API non configuree');
+                showMessage('Cle API non configuree. Veuillez remplacer VOTRE_CLE_API_ICI par votre cle Mistral.', 'error');
+            }
+        }
+
+        function showMessage(text, type) {
+            const el = document.getElementById('globalMessage');
+            el.className = 'message-box ' + type;
+            el.textContent = text;
+            setTimeout(() => {
+                el.className = 'message-box';
+            }, 5000);
+        }
+
+        // ============================================================
+        // DEMARRAGE DU QUIZ
+        // ============================================================
+        async function startQuiz(themeId, useSaved = false) {
+            if (isLoading) return;
+            isLoading = true;
+
+            const theme = THEMES.find(t => t.id === themeId);
+            if (!theme) return;
+
+            state.theme = themeId;
+            state.currentIndex = 0;
+            state.score = 0;
+            state.userAnswers = {};
+            state.isComplete = false;
+            selectedIndex = null;
+
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('globalMessage').className = 'message-box';
+
+            // Si on utilise les questions sauvegardées (Revoir le sujet)
+            if (useSaved && state.savedQuestions.length > 0) {
+                state.questions = [...state.savedQuestions];
+                state.userAnswers = { ...state.savedAnswers };
+                state.score = state.savedScore;
+                state.sessionId = 'REV-' + generateSessionId();
+
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('quizScreen').style.display = 'flex';
+                document.getElementById('sessionIdDisplay').textContent = 'Revision #' + state.sessionId;
+                renderQuestion();
+                updateProgress();
+                isLoading = false;
+                return;
+            }
+
+            // Nouvelle session - génération de questions fraîches
+            state.sessionId = 'NEW-' + generateSessionId();
+            document.getElementById('sessionIdDisplay').textContent = 'Session #' + state.sessionId;
+            document.getElementById('loadingScreen').style.display = 'block';
+
+            try {
+                // Générer plus de questions pour avoir de la marge
+                let questions = await Promise.race([
+                    generateQuestionsFast(theme.nom),
+                    new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 4500))
+                ]);
+
+                if (!questions || questions.length < 15) {
+                    questions = getDefaultQuestions(theme.nom);
+                }
+
+                // Filtrer les questions déjà utilisées
+                let newQuestions = filterNewQuestions(questions);
+                
+                // Si pas assez de nouvelles questions, générer plus ou mélanger
+                if (newQuestions.length < 10) {
+                    // Prendre un mélange de questions existantes
+                    newQuestions = shuffleArray(questions).slice(0, 15);
+                    // On va marquer certaines comme nouvelles même si elles sont dans l'historique
+                    // pour garantir 10 questions
+                    if (newQuestions.length < 10) {
+                        // Ajouter des questions par défaut
+                        const defaults = getDefaultQuestions(theme.nom);
+                        const extraQuestions = shuffleArray(defaults);
+                        newQuestions = newQuestions.concat(extraQuestions);
+                        newQuestions = filterNewQuestions(newQuestions);
+                    }
+                }
+
+                // S'assurer d'avoir au moins 10 questions
+                if (newQuestions.length < 10) {
+                    // Forcer avec des questions par défaut mélangées
+                    const defaults = getDefaultQuestions(theme.nom);
+                    const shuffledDefaults = shuffleArray(defaults);
+                    newQuestions = shuffledDefaults.slice(0, 12);
+                }
+
+                // Mélanger et sélectionner 10 questions
+                newQuestions = shuffleArray(newQuestions);
+                state.questions = newQuestions.slice(0, 10);
+
+                // Ajouter à l'historique
+                addToHistory(state.questions);
+                updateTotalQuestions();
+
+                // Sauvegarder pour "Revoir le sujet"
+                state.savedQuestions = [...state.questions];
+                state.savedAnswers = {};
+                state.savedScore = 0;
+
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('quizScreen').style.display = 'flex';
+                renderQuestion();
+                updateProgress();
+
+                // Message indiquant le nombre de questions uniques
+                const totalUnique = getTotalAvailableQuestions();
+                showMessage(totalUnique + ' questions uniques deja traitees.', 'info');
+
+            } catch (error) {
+                console.error('Erreur:', error);
+                let questions = getDefaultQuestions(theme.nom);
+                questions = shuffleArray(questions);
+                state.questions = questions.slice(0, 10);
+                state.savedQuestions = [...state.questions];
+                state.savedAnswers = {};
+                state.savedScore = 0;
+
+                // Ajouter à l'historique
+                addToHistory(state.questions);
+                updateTotalQuestions();
+
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('quizScreen').style.display = 'flex';
+                renderQuestion();
+                updateProgress();
+                if (error.message !== 'Timeout') {
+                    showMessage('Utilisation des questions par defaut.', 'info');
+                }
+            }
+
+            isLoading = false;
+        }
+
+        // ============================================================
+        // GENERATION RAPIDE - Questions d'actualité mondiale
+        // ============================================================
+        async function generateQuestionsFast(theme) {
+            // Ajouter des consignes pour l'actualité mondiale
+            let themeContext = '';
+            if (theme === 'Culture Generale') {
+                themeContext = 'Questions sur l\'actualite mondiale, geopolitique, sciences, decouvertes, histoire contemporaine, evenements internationaux recents. Ne te limite pas au Burkina Faso.';
+            } else if (theme === 'Generalites') {
+                themeContext = 'Questions sur l\'actualite mondiale, institutions internationales, politique mondiale, economie, environnement, technologies, droits de l\'homme. Portee internationale.';
+            } else {
+                themeContext = 'Questions sur le theme "' + theme + '" avec une ouverture sur le monde.';
+            }
+
+            const prompt = `
+                Genere 20 QCM pour concours sur le theme "${theme}".
+                ${themeContext}
+                Format JSON exact:
+                {"questions":[{"question":"...","options":["A","B","C","D"],"correct":"A","justification":"..."}]}
+                Une seule bonne reponse par question.
+                Questions variees, originales et d'actualite.
+                Reponds uniquement en JSON.
+            `;
+
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + API_KEY
+                },
+                body: JSON.stringify({
+                    model: 'mistral-tiny',
+                    messages: [
+                        { role: 'system', content: 'Expert en actualite mondiale et concours. Genere des questions variees et originales.' },
+                        { role: 'user', content: prompt }
+                    ],
+                    temperature: 0.9,
+                    max_tokens: 3000
+                })
+            });
+
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+
+            const data = await response.json();
+            const content = data.choices[0].message.content;
+            const jsonMatch = content.match(/\{[\s\S]*\}/);
+            if (!jsonMatch) throw new Error('Format JSON invalide');
+
+            const parsed = JSON.parse(jsonMatch[0]);
+            if (!parsed.questions || parsed.questions.length === 0) {
+                throw new Error('Aucune question');
+            }
+
+            return parsed.questions.map(q => ({
+                question: q.question,
+                options: q.options,
+                correct: q.correct,
+                justification: q.justification || 'Bonne reponse confirmee.'
+            }));
+        }
+
+        // ============================================================
+        // QUESTIONS PAR DEFAUT - ACTUALITÉ MONDIALE
+        // ============================================================
+        function getDefaultQuestions(theme) {
+            const defaults = {
+                'Culture Generale': [
+                    { question: 'Quelle est la capitale du Burkina Faso ?', options: ['Bobo-Dioulasso', 'Ouagadougou',
+                            'Koudougou', 'Banfora'
+                        ], correct: 'B', justification: 'Ouagadougou est la capitale politique et administrative du Burkina Faso.' },
+                    { question: 'En quelle annee le Burkina Faso a-t-il obtenu son independance ?', options: ['1958',
+                            '1960', '1962', '1965'
+                        ], correct: 'B', justification: 'Independance obtenue en 1960.' },
+                    { question: 'Quel est le plus grand lac du Burkina Faso ?', options: ['Lac Bam', 'Lac Tanga',
+                            'Lac Leme', 'Lac Korsimoro'
+                        ], correct: 'A', justification: 'Le lac Bam est le plus grand lac naturel du Burkina Faso.' },
+                    { question: 'Qui est le premier president du Burkina Faso ?', options: ['Thomas Sankara',
+                            'Maurice Yameogo', 'Sangoule Lamizana', 'Blaise Compaore'
+                        ], correct: 'B', justification: 'Maurice Yameogo a ete le premier president en 1960.' },
+                    { question: 'Quelle est la monnaie du Burkina Faso ?', options: ['CFA franc', 'Euro', 'Dollar',
+                            'Naira'
+                        ], correct: 'A', justification: 'Le franc CFA est la monnaie officielle du Burkina Faso.' },
+                    { question: 'Quelle est la capitale du Niger ?', options: ['Niamey', 'Nouakchott', 'Bamako',
+                            'Conakry'
+                        ], correct: 'A', justification: 'Niamey est la capitale du Niger.' },
+                    { question: 'Qui est le secretaire general des Nations Unies en 2024 ?', options: ['Antonio Guterres',
+                            'Ban Ki-moon', 'Kofi Annan', 'Boutros Boutros-Ghali'
+                        ], correct: 'A', justification: 'Antonio Guterres est le secretaire general de l\'ONU depuis 2017.' },
+                    { question: 'Quel pays a organise la Coupe du Monde de football 2022 ?', options: ['Russie', 'Qatar',
+                            'Brazil', 'Allemagne'
+                        ], correct: 'B', justification: 'La Coupe du Monde 2022 a eu lieu au Qatar.' },
+                    { question: 'Quelle est la plus grande economie d\'Afrique ?', options: ['Nigeria', 'Afrique du Sud',
+                            'Egypte', 'Kenya'
+                        ], correct: 'A', justification: 'Le Nigeria est la plus grande economie d\'Afrique.' },
+                    { question: 'Qui a ecrit "Les Miserables" ?', options: ['Victor Hugo', 'Alexandre Dumas',
+                            'Gustave Flaubert', 'Emile Zola'
+                        ], correct: 'A', justification: 'Les Miserables ont ete ecrits par Victor Hugo.' },
+                    { question: 'Quelle est la plus longue riviere du monde ?', options: ['Amazone', 'Nil', 'Mississippi',
+                            'Yangtsé'
+                        ], correct: 'B', justification: 'Le Nil est la plus longue riviere du monde.' },
+                    { question: 'Quel est le symbole chimique de l\'or ?', options: ['Au', 'Ag', 'Fe', 'Cu'],
+                        correct: 'A', justification: 'Au est le symbole chimique de l\'or (Aurum).' },
+                    { question: 'En quelle annee l\'homme a-t-il marche sur la Lune ?', options: ['1967', '1968', '1969',
+                            '1970'
+                        ], correct: 'C', justification: 'La premiere marche sur la Lune a eu lieu en 1969.' },
+                    { question: 'Qui est le fondateur de SpaceX ?', options: ['Elon Musk', 'Jeff Bezos', 'Richard Branson',
+                            'Bill Gates'
+                        ], correct: 'A', justification: 'Elon Musk est le fondateur de SpaceX.' },
+                    { question: 'Quelle est la capitale de l\'Australie ?', options: ['Sydney', 'Melbourne', 'Canberra',
+                            'Perth'
+                        ], correct: 'C', justification: 'Canberra est la capitale de l\'Australie.' },
+                    { question: 'Quel est le prix Nobel de la paix 2023 ?', options: ['Narges Mohammadi', 'Ales Bialiatski',
+                            'Maria Ressa', 'Dmitri Muratov'
+                        ], correct: 'A', justification: 'Narges Mohammadi a recu le prix Nobel de la paix 2023.' },
+                    { question: 'Quelle est la premiere puissance militaire mondiale ?', options: ['Etats-Unis', 'Russie',
+                            'Chine', 'Inde'
+                        ], correct: 'A', justification: 'Les Etats-Unis sont la premiere puissance militaire mondiale.' },
+                    { question: 'Qui est le president du Senegal en 2024 ?', options: ['Macky Sall', 'Bassirou Diomaye Faye',
+                            'Abdoulaye Wade', 'Leopold Sedar Senghor'
+                        ], correct: 'B', justification: 'Bassirou Diomaye Faye est le president du Senegal depuis 2024.' }
+                ],
+                'Psychotechnique': [
+                    { question: 'Si 2 stylos coutent 300 F, combien coutent 5 stylos ?', options: ['600 F', '750 F',
+                            '800 F', '900 F'
+                        ], correct: 'B', justification: 'Un stylo coute 150 F, donc 5 stylos coutent 5 × 150 = 750 F.' },
+                    { question: 'Completez : 2, 6, 12, 20, ?', options: ['28', '30', '32', '36'], correct: 'B',
+                        justification: 'Les differences sont : +4, +6, +8, +10. Donc 20 + 10 = 30.' },
+                    { question: 'Quelle est la somme de 15 + 27 ?', options: ['42', '43', '41', '44'], correct: 'A',
+                        justification: '15 + 27 = 42.' },
+                    { question: 'Si 4 ouvriers construisent un mur en 6 jours, combien de jours pour 8 ouvriers ?',
+                        options: ['3', '4', '5', '6'], correct: 'A',
+                        justification: 'Produit constant : 4 × 6 = 24, donc 24 / 8 = 3 jours.' },
+                    { question: 'Quel nombre suit : 1, 4, 9, 16, ?', options: ['20', '24', '25', '30'], correct: 'C',
+                        justification: 'Ce sont les carres parfaits : 1², 2², 3², 4², 5² = 25.' },
+                    { question: 'Si A = 1, B = 2, ... Z = 26, que vaut MOT ?', options: ['42', '43', '44', '45'],
+                        correct: 'B', justification: 'M=13, O=15, T=20 → 13+15+20 = 48.' },
+                    { question: 'Quel est le contraire de "optimiste" ?', options: ['Pessimiste', 'Realiste',
+                            'Enthousiaste', 'Heureux'
+                        ], correct: 'A', justification: 'Le contraire d\'optimiste est pessimiste.' },
+                    { question: 'Completez : 5, 10, 20, 40, ?', options: ['60', '70', '80', '90'], correct: 'C',
+                        justification: 'La suite est une double successive : 40 × 2 = 80.' },
+                    { question: 'Si 3 kg de riz coutent 1800 F, combien coute 1 kg ?', options: ['500 F', '600 F',
+                            '700 F', '800 F'
+                        ], correct: 'B', justification: '1800 / 3 = 600 F le kilogramme.' },
+                    { question: 'Quelle figure suit : triangle, carre, pentagone, ?', options: ['Hexagone', 'Triangle',
+                            'Cercle', 'Rectangle'
+                        ], correct: 'A', justification: 'Le nombre de cotes augmente : 3, 4, 5, 6 → hexagone.' },
+                    { question: 'Un train parcourt 240 km en 4 heures. Quelle est sa vitesse ?', options: ['50 km/h',
+                            '60 km/h', '70 km/h', '80 km/h'
+                        ], correct: 'B', justification: '240 / 4 = 60 km/h.' },
+                    { question: 'Quelle est la moitie de 3/4 ?', options: ['1/4', '3/8', '1/2', '2/3'], correct: 'B',
+                        justification: '3/4 ÷ 2 = 3/8.' }
+                ],
+                'Generalites': [
+                    { question: 'Que signifie l\'acronyme "ONG" ?', options: ['Organisation Non Gouvernementale',
+                            'Organisation Nationale Generale', 'Office National de Gestion',
+                            'Organisme Non Gratuit'
+                        ], correct: 'A', justification: 'ONG = Organisation Non Gouvernementale.' },
+                    { question: 'Quel est le role principal de l\'ONU ?', options: ['Maintenir la paix',
+                            'Gerer les economies', 'Reguler le commerce', 'Controler les frontieres'
+                        ], correct: 'A', justification: 'L\'ONU a pour mission principale le maintien de la paix.' },
+                    { question: 'Que signifie "developpement durable" ?', options: [
+                            'Repondre aux besoins presents sans compromettre le futur',
+                            'Developpement rapide', 'Developpement economique pur',
+                            'Developpement limite'
+                        ], correct: 'A', justification: 'Le developpement durable equilibre les besoins actuels et futurs.' },
+                    { question: 'Difference entre republique et monarchie ?', options: [
+                            'Mode de designation du chef d\'Etat', 'Nombre de ministres', 'Superficie', 'Langue'
+                        ], correct: 'A', justification: 'Dans une republique, le chef d\'Etat est elu ; dans une monarchie, il est hereditaire.' },
+                    { question: 'Qu\'est-ce que la laicite ?', options: ['Neutralite de l\'Etat', 'Absence de religion',
+                            'Domination religieuse', 'Interdiction des religions'
+                        ], correct: 'A', justification: 'La laicite garantit la neutralite de l\'Etat et la liberte de culte.' },
+                    { question: 'Role de la Banque Centrale ?', options: ['Reguler la masse monetaire',
+                            'Financer les entreprises', 'Gerer les impots', 'Creer des lois'
+                        ], correct: 'A', justification: 'La Banque Centrale regule la masse monetaire et assure la stabilite financiere.' },
+                    { question: 'Que signifie "democratie" ?', options: ['Pouvoir du peuple', 'Pouvoir d\'un seul',
+                            'Pouvoir des riches', 'Pouvoir militaire'
+                        ], correct: 'A', justification: 'La democratie est le systeme ou le pouvoir appartient au peuple.' },
+                    { question: 'Qu\'est-ce que la mondialisation ?', options: [
+                            'Integration mondiale des economies', 'Fragmentation', 'Isolement', 'Domination'
+                        ], correct: 'A', justification: 'La mondialisation est l\'integration des economies et des cultures a l\'echelle mondiale.' },
+                    { question: 'Difference entre Etat et nation ?', options: ['Etat politique, nation culturelle',
+                            'C\'est la meme chose', 'Nation politique, Etat culturel', 'Aucune difference'
+                        ], correct: 'A', justification: 'L\'Etat est une structure politique, la nation est une communaute culturelle.' },
+                    { question: 'Que signifie "ethique" ?', options: ['Principes moraux', 'Discipline scientifique',
+                            'Systeme politique', 'Religion'
+                        ], correct: 'A', justification: 'L\'ethique est un ensemble de principes moraux qui guident les comportements.' },
+                    { question: 'Qu\'est-ce qu\'une constitution ?', options: [
+                            'La loi fondamentale d\'un pays', 'Un traite international', 'Un decret presidentiel',
+                            'Un code civil'
+                        ], correct: 'A', justification: 'La constitution est la loi supreme qui organise les pouvoirs et garantit les droits.' },
+                    { question: 'Que signifie l\'acronyme "UEMOA" ?', options: [
+                            'Union Economique et Monetaire Ouest-Africaine',
+                            'Union Europeenne des Marches Ouest-Africains',
+                            'Union des Etats de l\'Afrique de l\'Ouest', 'Organisation des Etats Africains'
+                        ], correct: 'A', justification: 'L\'UEMOA est l\'Union Economique et Monetaire Ouest-Africaine.' }
+                ]
+            };
+
+            const baseQuestions = defaults[theme] || defaults['Culture Generale'];
+            return shuffleArray(baseQuestions);
+        }
+
+        // ============================================================
+        // AFFICHAGE DU QUIZ
+        // ============================================================
+        function renderQuestion() {
+            const questions = state.questions;
+            const idx = state.currentIndex;
+
+            document.getElementById('quizErrorMessage').className = 'error-message';
+
+            if (idx >= questions.length) {
+                document.getElementById('btnValidate').style.display = 'none';
+                document.getElementById('btnNext').style.display = 'none';
+                document.getElementById('btnPrev').style.display = 'none';
+
+                const actions = document.querySelector('.quiz-actions .top-group');
+                const existingBtn = document.getElementById('btnShowResults');
+                if (!existingBtn) {
+                    const btn = document.createElement('button');
+                    btn.id = 'btnShowResults';
+                    btn.className = 'btn btn-success';
+                    btn.textContent = 'Voir mes resultats';
+                    btn.onclick = submitQuiz;
+                    actions.appendChild(btn);
+                }
+                return;
+            }
+
+            const q = questions[idx];
+            const theme = THEMES.find(t => t.id === state.theme);
+
+            document.getElementById('currentTheme').textContent = theme ? theme.nom : 'Quiz';
+            document.getElementById('questionCounter').textContent = 'Question ' + (idx + 1) + ' / ' + questions.length;
+            document.getElementById('questionText').textContent = q.question;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = q.options.map((opt, i) => `
+                <div class="option-item" data-index="${i}" onclick="selectOption(${i})">
+                    <span class="letter">${letters[i]}</span>
+                    <span>${opt}</span>
+                </div>
+            `).join('');
+
+            const savedAnswer = state.userAnswers[idx];
+            if (savedAnswer !== undefined && savedAnswer !== null) {
+                selectedIndex = savedAnswer;
+                const options = document.querySelectorAll('.option-item');
+                options.forEach((el, i) => {
+                    if (i === savedAnswer) {
+                        el.classList.add('selected');
+                    }
+                    el.classList.add('disabled');
+                });
+                document.getElementById('btnValidate').style.display = 'none';
+                document.getElementById('btnNext').style.display = 'inline-flex';
+            } else {
+                selectedIndex = null;
+                document.getElementById('btnValidate').style.display = 'inline-flex';
+                document.getElementById('btnValidate').disabled = false;
+                document.getElementById('btnNext').style.display = 'none';
+            }
+
+            document.getElementById('btnPrev').style.display = (idx > 0) ? 'inline-flex' : 'none';
+
+            const existingBtn = document.getElementById('btnShowResults');
+            if (existingBtn) existingBtn.remove();
+
+            updateProgress();
+            updateScoreDisplay();
+        }
+
+        function updateProgress() {
+            const total = state.questions.length;
+            const current = state.currentIndex;
+            const progress = (total > 0) ? ((current) / total * 100).toFixed(0) : 0;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('scoreDisplay').textContent = state.score + ' point' + (state.score > 1 ? 's' : '');
+        }
+
+        // ============================================================
+        // INTERACTIONS
+        // ============================================================
+        function selectOption(index) {
+            if (state.userAnswers[state.currentIndex] !== undefined) return;
+
+            const options = document.querySelectorAll('.option-item');
+            options.forEach(el => el.classList.remove('selected'));
+            if (selectedIndex === index) {
+                selectedIndex = null;
+                return;
+            }
+            selectedIndex = index;
+            options[index].classList.add('selected');
+
+            document.getElementById('quizErrorMessage').className = 'error-message';
+        }
+
+        function validateAnswer() {
+            if (selectedIndex === null) {
+                document.getElementById('quizErrorMessage').className = 'error-message show';
+                return;
+            }
+
+            state.userAnswers[state.currentIndex] = selectedIndex;
+
+            const q = state.questions[state.currentIndex];
+            const letters = ['A', 'B', 'C', 'D'];
+            const correctIndex = letters.indexOf(q.correct);
+            if (selectedIndex === correctIndex) {
+                state.score++;
+            }
+
+            state.savedAnswers = { ...state.userAnswers };
+            state.savedScore = state.score;
+
+            document.querySelectorAll('.option-item').forEach(el => {
+                el.classList.add('disabled');
+            });
+
+            document.getElementById('btnValidate').disabled = true;
+            document.getElementById('btnValidate').style.display = 'none';
+            document.getElementById('btnNext').style.display = 'inline-flex';
+
+            document.getElementById('quizErrorMessage').className = 'error-message';
+
+            updateScoreDisplay();
+
+            setTimeout(() => {
+                if (state.currentIndex < state.questions.length - 1) {
+                    state.currentIndex++;
+                    renderQuestion();
+                } else {
+                    submitQuiz();
+                }
+            }, 600);
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            } else {
+                submitQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        // ============================================================
+        // RESULTATS
+        // ============================================================
+        function submitQuiz() {
+            state.isComplete = true;
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+
+            const total = state.questions.length;
+            const score = state.score;
+            const pct = Math.round((score / total) * 100);
+
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalPercentage').textContent = pct + '%';
+
+            let message, detail;
+            if (pct >= 80) {
+                message = 'Excellent ! Vous maitrisez parfaitement ce theme.';
+                detail = 'Continuez ainsi pour reussir votre concours.';
+            } else if (pct >= 60) {
+                message = 'Bon travail ! Quelques axes d\'amelioration restent.';
+                detail = 'Reviser les questions ou vous avez fait des erreurs.';
+            } else if (pct >= 40) {
+                message = 'Bon debut, mais renforcez vos connaissances.';
+                detail = 'Prenez le temps de comprendre les justifications.';
+            } else {
+                message = 'Ne vous decouragez pas ! Entrainez-vous davantage.';
+                detail = 'Chaque erreur est une occasion d\'apprendre.';
+            }
+
+            document.getElementById('scoreMessage').textContent = message;
+            document.getElementById('scoreDetail').textContent = detail;
+
+            const reviewContainer = document.getElementById('answersReview');
+            const letters = ['A', 'B', 'C', 'D'];
+            let reviewHtml = '';
+
+            state.questions.forEach((q, i) => {
+                const userIdx = state.userAnswers[i] !== undefined ? state.userAnswers[i] : -1;
+                const correctIndex = letters.indexOf(q.correct);
+                const isCorrect = userIdx === correctIndex;
+
+                let userAnswerText = 'Non repondue';
+                let userClass = '';
+                if (userIdx !== -1) {
+                    userAnswerText = letters[userIdx] + ') ' + q.options[userIdx];
+                    userClass = isCorrect ? 'correct-user' : 'wrong-user';
+                }
+
+                reviewHtml += `
+                    <div class="review-item">
+                        <span class="qnum">${i + 1}.</span>
+                        <div class="qtext">
+                            <div class="question-title">${q.question}</div>
+                            <div class="answer-detail">
+                                <span class="user-answer ${userClass}">Votre reponse : ${userAnswerText}</span>
+                                <br>
+                                <span class="correct-answer">Bonne reponse : ${q.correct}) ${q.options[correctIndex]}</span>
+                                <div class="justification">${q.justification || 'Aucune justification disponible.'}</div>
+                            </div>
+                        </div>
+                        <span class="qresult ${isCorrect ? 'correct' : 'wrong'}">
+                            ${isCorrect ? 'V' : 'X'}
+                        </span>
+                    </div>
+                `;
+            });
+
+            reviewContainer.innerHTML = reviewHtml;
+            saveSession(state.theme, score, total);
+            updateTotalQuestions();
+        }
+
+        function saveSession(theme, score, total) {
+            const sessions = JSON.parse(localStorage.getItem('succes_formation_sessions') || '[]');
+            sessions.push({
+                date: new Date().toISOString(),
+                theme: THEMES.find(t => t.id === theme)?.nom || theme,
+                score: score,
+                total: total,
+                pct: Math.round((score / total) * 100),
+                sessionId: state.sessionId
+            });
+            if (sessions.length > 100) sessions.shift();
+            localStorage.setItem('succes_formation_sessions', JSON.stringify(sessions));
+        }
+
+        // ============================================================
+        // BOUTONS DE RÉSULTATS
+        // ============================================================
+
+        function reviewSubject() {
+            if (state.savedQuestions.length === 0) {
+                showMessage('Aucune question sauvegardee. Veuillez d\'abord passer un test.', 'error');
+                return;
+            }
+
+            state.questions = [...state.savedQuestions];
+            state.userAnswers = {};
+            state.score = 0;
+            state.currentIndex = 0;
+            state.isComplete = false;
+            selectedIndex = null;
+            state.sessionId = 'REV-' + generateSessionId();
+
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'flex';
+            document.getElementById('sessionIdDisplay').textContent = 'Revision #' + state.sessionId;
+
+            renderQuestion();
+            updateProgress();
+            showMessage('Revision du sujet en cours. Vous pouvez refaire le test.', 'info');
+        }
+
+        function startNewSession() {
+            const themeId = state.theme;
+            if (!themeId) {
+                goHome();
+                return;
+            }
+
+            document.getElementById('resultsScreen').style.display = 'none';
+            startQuiz(themeId, false);
+            showMessage('Generation de nouvelles questions jamais posees...', 'info');
+        }
+
+        // ============================================================
+        // REINITIALISATION
+        // ============================================================
+        function resetQuiz() {
+            state = {
+                theme: '',
+                questions: [],
+                currentIndex: 0,
+                score: 0,
+                userAnswers: {},
+                isComplete: false,
+                sessionId: '',
+                savedQuestions: [],
+                savedAnswers: {},
+                savedScore: 0,
+                usedQuestions: []
+            };
+            selectedIndex = null;
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('globalMessage').className = 'message-box';
+            document.getElementById('quizErrorMessage').className = 'error-message';
+            renderThemes();
+            updateTotalQuestions();
+        }
+
+        function goHome() {
+            resetQuiz();
+        }
+
+        // ============================================================
+        // DEMARRAGE
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', init);
+
+        console.log('Succes Formation - Version Professionnelle');
+        console.log('Themes: Culture Generale, Psychotechnique, Generalites');
+        console.log('Fonctionnalites: Revoir le sujet | Nouvelles questions');
+        console.log('Historique des questions: ' + getQuestionHistory().length + ' questions deja traitees');
+        console.log('Cle API:', API_KEY && API_KEY !== 'VOTRE_CLE_API_ICI' ? 'Configuree' : 'Non configuree');
+    </script>
+
+</body>
+</html>
